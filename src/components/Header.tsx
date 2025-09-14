@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { NavLink } from 'react-router-dom';
 import { Search, Menu, X, PenTool, User } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -32,14 +33,20 @@ const Header = () => {
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-8">
             {navigationItems.map((item) => (
-              <a
+              <NavLink
                 key={item.label}
-                href={item.href}
-                className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors duration-200 relative group"
+                to={item.href}
+                className={({ isActive }) =>
+                  `text-sm font-medium transition-colors duration-200 relative group ${
+                    isActive 
+                      ? 'text-accent' 
+                      : 'text-muted-foreground hover:text-foreground'
+                  }`
+                }
               >
                 {item.label}
                 <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent transition-all duration-200 group-hover:w-full"></span>
-              </a>
+              </NavLink>
             ))}
           </nav>
 
@@ -101,14 +108,20 @@ const Header = () => {
           <div className="md:hidden py-4 border-t border-border animate-fade-in">
             <nav className="flex flex-col space-y-3">
               {navigationItems.map((item) => (
-                <a
+                <NavLink
                   key={item.label}
-                  href={item.href}
-                  className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors duration-200 py-2"
+                  to={item.href}
+                  className={({ isActive }) =>
+                    `text-sm font-medium transition-colors duration-200 py-2 ${
+                      isActive 
+                        ? 'text-accent' 
+                        : 'text-muted-foreground hover:text-foreground'
+                    }`
+                  }
                   onClick={() => setIsMenuOpen(false)}
                 >
                   {item.label}
-                </a>
+                </NavLink>
               ))}
               <div className="pt-3 border-t border-border">
                 <Button variant="outline" size="sm" className="w-full">
