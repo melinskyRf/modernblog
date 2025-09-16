@@ -1,5 +1,3 @@
-import Header from '@/components/Header';
-import Footer from '@/components/Footer';
 import BlogGrid from '@/components/BlogGrid';
 import { Search, Filter, SortDesc } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -11,10 +9,8 @@ const Artigos = () => {
   const sortOptions = ['Mais recentes', 'Mais populares', 'Mais comentados'];
 
   return (
-    <div className="min-h-screen bg-background">
-      <Header />
+    <div>
       
-      <main>
         {/* Page Header */}
         <section className="bg-gradient-surface py-16 lg:py-20">
           <div className="container mx-auto px-6 lg:px-8">
@@ -140,11 +136,8 @@ const Artigos = () => {
             </div>
           </div>
         </section>
-      </main>
-      
-      <Footer />
-    </div>
-  );
-};
+      </div>
+    );
+  };
 
 export default Artigos;

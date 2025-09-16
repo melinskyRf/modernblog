@@ -1,5 +1,3 @@
-import Header from '@/components/Header';
-import Footer from '@/components/Footer';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -50,10 +48,7 @@ const Contato = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-background">
-      <Header />
-      
-      <main>
+    <div>
         {/* Hero Section */}
         <section className="bg-gradient-surface py-16 lg:py-20">
           <div className="container mx-auto px-6 lg:px-8">
@@ -263,11 +258,8 @@ const Contato = () => {
             </div>
           </div>
         </section>
-      </main>
-      
-      <Footer />
-    </div>
-  );
-};
+      </div>
+    );
+  };
 
 export default Contato;

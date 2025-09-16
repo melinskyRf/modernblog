@@ -1,5 +1,3 @@
-import Header from '@/components/Header';
-import Footer from '@/components/Footer';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { BookOpen, TrendingUp, Calendar } from 'lucide-react';
@@ -59,10 +57,7 @@ const Categorias = () => {
   const totalPosts = categories.reduce((sum, cat) => sum + cat.postCount, 0);
 
   return (
-    <div className="min-h-screen bg-background">
-      <Header />
-      
-      <main>
+    <div>
         {/* Page Header */}
         <section className="bg-gradient-surface py-16 lg:py-20">
           <div className="container mx-auto px-6 lg:px-8">
@@ -201,11 +196,8 @@ const Categorias = () => {
             </div>
           </div>
         </section>
-      </main>
-      
-      <Footer />
-    </div>
-  );
-};
+      </div>
+    );
+  };
 
 export default Categorias;

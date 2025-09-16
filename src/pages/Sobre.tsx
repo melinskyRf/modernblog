@@ -1,5 +1,3 @@
-import Header from '@/components/Header';
-import Footer from '@/components/Footer';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Code, Palette, Rocket, Heart, Github, Linkedin, Mail, Download } from 'lucide-react';
@@ -41,10 +39,7 @@ const Sobre = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-background">
-      <Header />
-      
-      <main>
+    <div>
         {/* Hero Section */}
         <section className="bg-gradient-surface py-16 lg:py-24">
           <div className="container mx-auto px-6 lg:px-8">
@@ -245,11 +240,8 @@ const Sobre = () => {
             </div>
           </div>
         </section>
-      </main>
-      
-      <Footer />
-    </div>
-  );
-};
+      </div>
+    );
+  };
 
 export default Sobre;
