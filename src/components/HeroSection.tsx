@@ -4,9 +4,9 @@ import heroImage from '@/assets/hero-bg.jpg';
 
 const HeroSection = () => {
   const stats = [
-    { icon: BookOpen, label: 'Artigos', value: '250+' },
-    { icon: Users, label: 'Leitores', value: '15k+' },
-    { icon: TrendingUp, label: 'Visualizações', value: '500k+' },
+    { icon: BookOpen, label: 'Artigos', value: '45+' },
+    { icon: Users, label: 'Leitores', value: '2.3k+' },
+    { icon: TrendingUp, label: 'Views/mês', value: '12k+' },
   ];
 
   return (
@@ -32,16 +32,16 @@ const HeroSection = () => {
 
           {/* Main Title */}
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-primary-foreground mb-6 animate-slide-up">
-            Explore ideias que 
+            Desenvolvimento Web
             <span className="block text-accent-foreground">
-              transformam perspectivas
+              Moderno & Escalável
             </span>
           </h1>
 
           {/* Description */}
           <p className="text-lg md:text-xl text-primary-foreground/90 mb-8 max-w-2xl leading-relaxed animate-fade-in">
-            Um espaço dedicado a compartilhar conhecimento, insights e experiências 
-            através de artigos cuidadosamente elaborados sobre tecnologia, design e inovação.
+            Artigos técnicos sobre React, TypeScript, Next.js e as tecnologias mais atuais do 
+            desenvolvimento frontend. Conteúdo prático para desenvolvedores que buscam excelência.
           </p>
 
           {/* CTA Buttons */}

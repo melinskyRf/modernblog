@@ -1,72 +1,81 @@
 import { Calendar, Clock, ArrowRight, Tag } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
+import techWorkspace from '@/assets/tech-workspace.jpg';
+import codeEditor from '@/assets/code-editor.jpg';
+import webDesign from '@/assets/web-design.jpg';
 
 const BlogGrid = () => {
   const blogPosts = [
     {
       id: 1,
-      title: 'O Futuro do Design de Interfaces: Tendências para 2024',
-      excerpt: 'Exploramos as principais tendências que estão moldando o design de interfaces modernas, desde micro-interações até design de sistemas complexos.',
-      category: 'Design',
-      readTime: '8 min',
+      title: 'React 18: Concurrent Features e Suspense na Prática',
+      excerpt: 'Descubra como as novas funcionalidades do React 18 podem revolucionar suas aplicações, incluindo Automatic Batching, Transitions e Server Components.',
+      category: 'React',
+      readTime: '12 min',
       publishDate: '15 Mar 2024',
       featured: true,
-      tags: ['UI/UX', 'Tendências', 'Design Systems']
+      tags: ['React', 'Suspense', 'Performance'],
+      image: codeEditor
     },
     {
       id: 2,
-      title: 'React Server Components: Guia Completo',
-      excerpt: 'Entenda como os Server Components revolucionam a forma como construímos aplicações React, melhorando performance e experiência do usuário.',
-      category: 'Desenvolvimento',
-      readTime: '12 min',
-      publishDate: '10 Mar 2024',
+      title: 'TypeScript 5.0: Novidades que Todo Dev Precisa Saber',
+      excerpt: 'Exploramos as principais melhorias do TypeScript 5.0, incluindo decorators, const assertions e performance otimizations.',
+      category: 'TypeScript',
+      readTime: '8 min',
+      publishDate: '12 Mar 2024',
       featured: false,
-      tags: ['React', 'Performance', 'Frontend']
+      tags: ['TypeScript', 'JavaScript', 'Desenvolvimento'],
+      image: techWorkspace
     },
     {
       id: 3,
-      title: 'Construindo um Design System Escalável',
-      excerpt: 'Aprenda a estruturar e implementar um design system que cresce com sua empresa, garantindo consistência e eficiência.',
-      category: 'Design',
+      title: 'Design Systems Escaláveis com Tailwind CSS',
+      excerpt: 'Como construir sistemas de design consistentes e escaláveis usando Tailwind CSS, custom properties e component libraries.',
+      category: 'Design System',
       readTime: '15 min',
-      publishDate: '5 Mar 2024',
+      publishDate: '10 Mar 2024',
       featured: false,
-      tags: ['Design System', 'Componentes', 'Escalabilidade']
+      tags: ['Design System', 'Tailwind', 'CSS'],
+      image: webDesign
     },
     {
       id: 4,
-      title: 'TypeScript: Dicas Avançadas para Projetos Reais',
-      excerpt: 'Técnicas avançadas de TypeScript que farão a diferença em projetos complexos, incluindo utility types e design patterns.',
-      category: 'Desenvolvimento',
+      title: 'Next.js 14: App Router e Server Actions',
+      excerpt: 'Um deep dive nas novidades do Next.js 14, explorando o App Router, Server Actions e as melhorias de performance.',
+      category: 'Next.js',
       readTime: '10 min',
-      publishDate: '1 Mar 2024',
+      publishDate: '8 Mar 2024',
       featured: false,
-      tags: ['TypeScript', 'JavaScript', 'Desenvolvimento']
+      tags: ['Next.js', 'React', 'Full-stack'],
+      image: codeEditor
     },
     {
       id: 5,
-      title: 'A Importância da Acessibilidade no Design',
-      excerpt: 'Como criar experiências digitais inclusivas que funcionam para todos os usuários, independente de suas limitações.',
-      category: 'Acessibilidade',
-      readTime: '6 min',
-      publishDate: '25 Fev 2024',
+      title: 'Performance Web: Core Web Vitals em 2024',
+      excerpt: 'Estratégias avançadas para otimizar LCP, FID e CLS, incluindo resource hints, critical path optimization e lazy loading.',
+      category: 'Performance',
+      readTime: '18 min',
+      publishDate: '5 Mar 2024',
       featured: false,
-      tags: ['Acessibilidade', 'Inclusão', 'UX']
+      tags: ['Performance', 'Core Web Vitals', 'Otimização'],
+      image: techWorkspace
     },
     {
       id: 6,
-      title: 'Performance Web: Otimizações Essenciais',
-      excerpt: 'Estratégias práticas para otimizar a performance de aplicações web modernas, incluindo Core Web Vitals e lazy loading.',
-      category: 'Performance',
-      readTime: '9 min',
-      publishDate: '20 Fev 2024',
+      title: 'Micro-frontends: Arquitetura para Times Ágeis',
+      excerpt: 'Como implementar micro-frontends de forma eficiente, abordando Module Federation, shared dependencies e deploy strategies.',
+      category: 'Arquitetura',
+      readTime: '14 min',
+      publishDate: '3 Mar 2024',
       featured: false,
-      tags: ['Performance', 'Otimização', 'Web']
+      tags: ['Arquitetura', 'Micro-frontends', 'Escalabilidade'],
+      image: webDesign
     }
   ];
 
-  const categories = ['Todos', 'Design', 'Desenvolvimento', 'Performance', 'Acessibilidade'];
+  const categories = ['Todos', 'React', 'TypeScript', 'Design System', 'Next.js', 'Performance'];
 
   return (
     <section className="py-16 lg:py-24 bg-gradient-surface">
@@ -109,13 +118,16 @@ const BlogGrid = () => {
               style={{ animationDelay: `${index * 100}ms` }}
             >
               <div className="bg-card border border-border rounded-lg overflow-hidden shadow-elegant h-full">
-                {/* Image Placeholder */}
-                <div className={`bg-gradient-primary ${
+                {/* Image */}
+                <div className={`relative overflow-hidden ${
                   post.featured && index === 0 ? 'h-64' : 'h-48'
-                } flex items-center justify-center relative overflow-hidden`}>
-                  <div className="text-6xl font-display font-bold text-primary-foreground/20">
-                    {post.category.charAt(0)}
-                  </div>
+                }`}>
+                  <img
+                    src={post.image}
+                    alt={post.title}
+                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
                   {post.featured && (
                     <Badge className="absolute top-4 left-4 bg-accent text-accent-foreground">
                       Destaque

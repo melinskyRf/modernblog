@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import { NavLink } from 'react-router-dom';
-import { Search, Menu, X, PenTool, User } from 'lucide-react';
+import { Search, Menu, X, PenTool, User, Moon, Sun } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { useTheme } from '@/components/ThemeProvider';
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const { theme, setTheme } = useTheme();
   const [isSearchOpen, setIsSearchOpen] = useState(false);
 
   const navigationItems = [
@@ -81,6 +83,16 @@ const Header = () => {
               )}
             </div>
 
+            {/* Theme Toggle */}
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+              className="hidden sm:flex"
+            >
+              {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+            </Button>
+
             {/* Admin Login */}
             <Button variant="outline" size="sm" className="hidden sm:flex">
               <User className="w-4 h-4 mr-2" />
@@ -123,7 +135,16 @@ const Header = () => {
                   {item.label}
                 </NavLink>
               ))}
-              <div className="pt-3 border-t border-border">
+              <div className="pt-3 border-t border-border space-y-2">
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+                  className="w-full justify-start"
+                >
+                  {theme === 'dark' ? <Sun className="w-4 h-4 mr-2" /> : <Moon className="w-4 h-4 mr-2" />}
+                  {theme === 'dark' ? 'Modo Claro' : 'Modo Escuro'}
+                </Button>
                 <Button variant="outline" size="sm" className="w-full">
                   <User className="w-4 h-4 mr-2" />
                   Área Admin
