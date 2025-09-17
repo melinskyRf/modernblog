@@ -8,6 +8,69 @@ const Artigos = () => {
   const categories = ['Todos', 'Design', 'Desenvolvimento', 'Performance', 'Acessibilidade', 'JavaScript', 'React'];
   const sortOptions = ['Mais recentes', 'Mais populares', 'Mais comentados'];
 
+  const articles = [
+    {
+      id: 1,
+      title: "Design Systems Modernos com React e TypeScript",
+      description: "Aprenda a criar design systems escaláveis usando as melhores práticas da indústria. Este artigo explora componentes reutilizáveis, tokens de design e documentação automática.",
+      category: "Design",
+      image: "/src/assets/web-design.jpg",
+      date: "Mar 15",
+      readTime: "8 min",
+      featured: true
+    },
+    {
+      id: 2,
+      title: "Performance Frontend: Core Web Vitals na Prática",
+      description: "Otimize sua aplicação React para obter as melhores métricas de Core Web Vitals. Técnicas avançadas de lazy loading, code splitting e cache strategies.",
+      category: "Performance",
+      image: "/src/assets/tech-workspace.jpg",
+      date: "Mar 14",
+      readTime: "12 min",
+      featured: true
+    },
+    {
+      id: 3,
+      title: "TypeScript Avançado: Utility Types e Generics",
+      description: "Domine os conceitos avançados do TypeScript para escrever código mais seguro e expressivo. Explore utility types, generics condicionais e template literals.",
+      category: "Desenvolvimento",
+      image: "/src/assets/code-editor.jpg",
+      date: "Mar 13",
+      readTime: "10 min",
+      featured: false
+    },
+    {
+      id: 4,
+      title: "Acessibilidade Web: WCAG 2.1 Completo",
+      description: "Guia prático para implementar todas as diretrizes WCAG 2.1. Aprenda a criar interfaces inclusivas com foco em screen readers e navegação por teclado.",
+      category: "Acessibilidade",
+      image: "/src/assets/hero-bg.jpg",
+      date: "Mar 12",
+      readTime: "15 min",
+      featured: true
+    },
+    {
+      id: 5,
+      title: "React 18: Concurrent Features e Suspense",
+      description: "Explore as novas funcionalidades do React 18, incluindo automatic batching, concurrent rendering e como usar Suspense para melhor UX.",
+      category: "React",
+      image: "/src/assets/web-design.jpg",
+      date: "Mar 11",
+      readTime: "9 min",
+      featured: false
+    },
+    {
+      id: 6,
+      title: "CSS Grid e Flexbox: Layout Moderno",
+      description: "Aprenda a combinar CSS Grid e Flexbox para criar layouts responsivos e flexíveis. Exemplos práticos e casos de uso reais.",
+      category: "Design",
+      image: "/src/assets/tech-workspace.jpg",
+      date: "Mar 10",
+      readTime: "7 min",
+      featured: false
+    }
+  ];
+
   return (
     <div>
       
@@ -81,36 +144,54 @@ const Artigos = () => {
               </div>
             </div>
             
-            {/* Reuse BlogGrid component without the header */}
+            {/* Articles Grid with Real Content */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {/* Blog posts will be rendered here - using same structure as BlogGrid */}
-              {Array.from({length: 12}).map((_, index) => (
+              {articles.concat(Array.from({length: 6}, (_, i) => ({
+                id: i + 7,
+                title: `Artigo de Exemplo ${i + 7}: Título Interessante sobre ${categories[(i % (categories.length - 1)) + 1]}`,
+                description: "Este é um resumo do artigo que explica brevemente o conteúdo e técnicas abordadas, atraindo o leitor para continuar lendo e aprender mais sobre o assunto.",
+                category: categories[(i % (categories.length - 1)) + 1],
+                image: `/src/assets/${['web-design.jpg', 'tech-workspace.jpg', 'code-editor.jpg', 'hero-bg.jpg'][i % 4]}`,
+                date: `Mar ${10 - i}`,
+                readTime: `${5 + (i % 8)} min`,
+                featured: false
+              }))).map((article, index) => (
                 <article
-                  key={index}
+                  key={article.id}
                   className="group cursor-pointer animate-fade-in hover-lift"
                   style={{ animationDelay: `${index * 50}ms` }}
                 >
                   <div className="bg-card border border-border rounded-lg overflow-hidden shadow-elegant h-full">
-                    <div className="bg-gradient-primary h-48 flex items-center justify-center relative overflow-hidden">
-                      <div className="text-6xl font-display font-bold text-primary-foreground/20">
-                        {(index % 5) + 1}
-                      </div>
+                    <div className="relative overflow-hidden h-48">
+                      <img
+                        src={article.image}
+                        alt={article.title}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      />
+                      {article.featured && (
+                        <div className="absolute top-3 left-3">
+                          <span className="bg-primary text-primary-foreground text-xs px-2 py-1 rounded-full font-medium">
+                            Destaque
+                          </span>
+                        </div>
+                      )}
+                      <div className="absolute inset-0 bg-gradient-to-t from-background/20 to-transparent"></div>
                     </div>
                     <div className="p-6">
                       <div className="flex items-center justify-between mb-3">
                         <span className="text-xs bg-secondary text-secondary-foreground px-2 py-1 rounded">
-                          {categories[(index % (categories.length - 1)) + 1]}
+                          {article.category}
                         </span>
                         <div className="flex items-center text-xs text-muted-foreground space-x-3">
-                          <span>Mar {15 - index}</span>
-                          <span>{5 + (index % 10)} min</span>
+                          <span>{article.date}</span>
+                          <span>{article.readTime}</span>
                         </div>
                       </div>
-                      <h3 className="font-display font-semibold text-foreground mb-3 group-hover:text-accent transition-colors text-lg">
-                        Artigo de Exemplo {index + 1}: Título Interessante
+                      <h3 className="font-display font-semibold text-foreground mb-3 group-hover:text-accent transition-colors text-lg line-clamp-2">
+                        {article.title}
                       </h3>
-                      <p className="text-muted-foreground text-sm leading-relaxed mb-4">
-                        Este é um resumo do artigo que explica brevemente o conteúdo e atrai o leitor para continuar lendo.
+                      <p className="text-muted-foreground text-sm leading-relaxed mb-4 line-clamp-3">
+                        {article.description}
                       </p>
                       <div className="flex items-center text-sm font-medium text-accent group-hover:text-accent-hover transition-colors">
                         Ler artigo
