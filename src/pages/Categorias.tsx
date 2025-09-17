@@ -1,8 +1,13 @@
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { BookOpen, TrendingUp, Calendar } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { useState } from 'react';
 
 const Categorias = () => {
+  const navigate = useNavigate();
+  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+  
   const categories = [
     {
       name: 'Design',
@@ -56,6 +61,15 @@ const Categorias = () => {
 
   const totalPosts = categories.reduce((sum, cat) => sum + cat.postCount, 0);
 
+  const handleCategoryClick = (categoryName: string) => {
+    setSelectedCategory(categoryName);
+    navigate(`/artigos?categoria=${encodeURIComponent(categoryName)}`);
+  };
+
+  const handleTagClick = (tag: string) => {
+    navigate(`/artigos?tag=${encodeURIComponent(tag)}`);
+  };
+
   return (
     <div>
         {/* Page Header */}
@@ -108,6 +122,7 @@ const Categorias = () => {
                   key={category.name}
                   className="group cursor-pointer animate-fade-in hover-lift"
                   style={{ animationDelay: `${index * 100}ms` }}
+                  onClick={() => handleCategoryClick(category.name)}
                 >
                   <div className="bg-card border border-border rounded-lg overflow-hidden shadow-elegant h-full p-6">
                     {/* Category Header */}
@@ -147,7 +162,11 @@ const Categorias = () => {
                       {category.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="text-xs bg-muted text-muted-foreground px-2 py-1 rounded-md"
+                          className="text-xs bg-muted text-muted-foreground px-2 py-1 rounded-md cursor-pointer hover:bg-accent hover:text-accent-foreground transition-colors"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleTagClick(tag);
+                          }}
                         >
                           {tag}
                         </span>
@@ -155,7 +174,14 @@ const Categorias = () => {
                     </div>
 
                     {/* Action */}
-                    <Button variant="outline" className="w-full group-hover:border-accent group-hover:text-accent transition-colors">
+                    <Button 
+                      variant="outline" 
+                      className="w-full group-hover:border-accent group-hover:text-accent transition-colors"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleCategoryClick(category.name);
+                      }}
+                    >
                       Ver artigos de {category.name}
                     </Button>
                   </div>
@@ -189,6 +215,7 @@ const Categorias = () => {
                   size="sm"
                   className="hover:bg-accent hover:text-accent-foreground transition-colors"
                   style={{ animationDelay: `${index * 50}ms` }}
+                  onClick={() => handleTagClick(tag)}
                 >
                   {tag}
                 </Button>
